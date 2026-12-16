@@ -27,12 +27,13 @@ SECTION = "## In Codex: one permission for each protected write"
 # so a new command has to be classified (and, if it writes, put in the table) before it can ship.
 GIT_READS = {"status", "log", "diff", "show", "rev-parse", "rev-list", "ls-tree", "merge-base", "cat-file", "ls-files",
              "remote get-url"}
-GIT_WRITES = {"remote add", "fetch", "checkout", "merge", "commit", "add", "revert", "merge --abort"}
+GIT_WRITES = {"remote add", "fetch", "checkout", "merge", "commit", "add", "revert", "merge --abort", "rm"}
 # Scripts the skill runs: those in the table write a protected place; the others are named here with
 # why they need no permission. Anything else fails the test.
 SCRIPT_WRITES = ["update-check.mjs --json", "update-check.mjs --home-workbench-apply", "name_seat.py --reapply",
                  "connect_seat.py --reapply", "start_fresh.py answer", "install_codex_langfuse.py",
-                 "install_claude_langfuse.py", "update-check.mjs --codex-threads-apply"]
+                 "install_claude_langfuse.py", "update-check.mjs --codex-threads-apply",
+                 "compile-codex-config.py --apply ."]
 SCRIPT_NO_PERMISSION = {
     "update-check.mjs --agent-menu-apply": "Claude Code only; Codex has no agent menu",
     "update-check.mjs --agent-menu": "read-only preview",
